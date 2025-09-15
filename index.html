@@ -1,0 +1,61 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta name="x-poe-datastore-behavior" content="local_only"><meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://code.jquery.com https://unpkg.com https://d3js.org https://threejs.org https://cdn.plot.ly https://stackpath.bootstrapcdn.com https://maps.googleapis.com https://cdn.tailwindcss.com https://ajax.googleapis.com https://kit.fontawesome.com https://cdn.datatables.net https://maxcdn.bootstrapcdn.com https://code.highcharts.com https://tako-static-assets-production.s3.amazonaws.com https://www.youtube.com https://fonts.googleapis.com https://fonts.gstatic.com https://pfst.cf2.poecdn.net https://puc.poecdn.net https://i.imgur.com https://wikimedia.org https://*.icons8.com https://*.giphy.com https://picsum.photos https://images.unsplash.com; frame-src 'self' https://www.youtube.com https://trytako.com; child-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests; block-all-mixed-content;">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Eficiência de Plantio</title>
+    
+    <!-- Manifesto do PWA -->
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- Ícone do App -->
+    <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192x192.png">
+    
+    <!-- Meta Tags do PWA -->
+    <meta name="theme-color" content="#4CAF50">
+    <meta name="description" content="Calculadora de Eficiência de Plantio para análise de sementes. Use offline!">
+    
+    <!-- Estilos -->
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background-color: #f0f8f5;
+        }
+        h1 {
+            color: #4CAF50;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+    </style>
+<script src="https://puc.poecdn.net/authenticated_preview_page/syncedState.bd4eeeb8e8e02052ee92.js"></script></head>
+<body>
+    <h1>🌱 Calculadora de Eficiência de Plantio</h1>
+    <p>Analise a eficiência do plantio com base na localização das sementes.</p>
+    
+    <!-- Conteúdo do App -->
+    <!-- Aqui insira o conteúdo da calculadora, como os campos e botões existentes no HTML original -->
+
+    <!-- Simulação de Distribuição -->
+    <section>
+        <h2>📊 Simulador Visual de Distribuição</h2>
+        <!-- Adicione o conteúdo correspondente -->
+    </section>
+
+    <script>
+        // Registre o Service Worker
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('service-worker.js')
+                .then(() => console.log('Service Worker registrado com sucesso.'))
+                .catch(error => console.error('Erro ao registrar o Service Worker:', error));
+        }
+    </script>
+
+
+</body></html>
