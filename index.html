@@ -1,59 +1,1146 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta name="x-poe-datastore-behavior" content="local_only"><meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://code.jquery.com https://unpkg.com https://d3js.org https://threejs.org https://cdn.plot.ly https://stackpath.bootstrapcdn.com https://maps.googleapis.com https://cdn.tailwindcss.com https://ajax.googleapis.com https://kit.fontawesome.com https://cdn.datatables.net https://maxcdn.bootstrapcdn.com https://code.highcharts.com https://tako-static-assets-production.s3.amazonaws.com https://www.youtube.com https://fonts.googleapis.com https://fonts.gstatic.com https://pfst.cf2.poecdn.net https://puc.poecdn.net https://i.imgur.com https://wikimedia.org https://*.icons8.com https://*.giphy.com https://picsum.photos https://images.unsplash.com; frame-src 'self' https://www.youtube.com https://trytako.com; child-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests; block-all-mixed-content;">
+<!DOCTYPE html><html lang="pt-BR"><head><meta name="x-poe-datastore-behavior" content="local_only"><meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://code.jquery.com https://unpkg.com https://d3js.org https://threejs.org https://cdn.plot.ly https://stackpath.bootstrapcdn.com https://maps.googleapis.com https://cdn.tailwindcss.com https://ajax.googleapis.com https://kit.fontawesome.com https://cdn.datatables.net https://maxcdn.bootstrapcdn.com https://code.highcharts.com https://tako-static-assets-production.s3.amazonaws.com https://www.youtube.com https://fonts.googleapis.com https://fonts.gstatic.com https://pfst.cf2.poecdn.net https://puc.poecdn.net https://i.imgur.com https://wikimedia.org https://*.icons8.com https://*.giphy.com https://picsum.photos https://images.unsplash.com; frame-src 'self' https://www.youtube.com https://trytako.com; child-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests; block-all-mixed-content;"><meta name="x-poe-datastore-behavior" content="local_only"><meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://code.jquery.com https://unpkg.com https://d3js.org https://threejs.org https://cdn.plot.ly https://stackpath.bootstrapcdn.com https://maps.googleapis.com https://cdn.tailwindcss.com https://ajax.googleapis.com https://kit.fontawesome.com https://cdn.datatables.net https://maxcdn.bootstrapcdn.com https://code.highcharts.com https://tako-static-assets-production.s3.amazonaws.com https://www.youtube.com https://fonts.googleapis.com https://fonts.gstatic.com https://pfst.cf2.poecdn.net https://puc.poecdn.net https://i.imgur.com https://wikimedia.org https://*.icons8.com https://*.giphy.com https://picsum.photos https://images.unsplash.com; frame-src 'self' https://www.youtube.com https://trytako.com; child-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests; block-all-mixed-content;">
+    <meta name="x-poe-datastore-behavior" content="local_only">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://code.jquery.com https://unpkg.com https://d3js.org https://threejs.org https://cdn.plot.ly https://stackpath.bootstrapcdn.com https://maps.googleapis.com https://cdn.tailwindcss.com https://ajax.googleapis.com https://kit.fontawesome.com https://cdn.datatables.net https://maxcdn.bootstrapcdn.com https://code.highcharts.com https://tako-static-assets-production.s3.amazonaws.com https://www.youtube.com https://fonts.googleapis.com https://fonts.gstatic.com https://pfst.cf2.poecdn.net https://puc.poecdn.net https://i.imgur.com https://wikimedia.org https://*.icons8.com https://*.giphy.com https://picsum.photos https://images.unsplash.com; frame-src 'self' https://www.youtube.com https://trytako.com; child-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests; block-all-mixed-content;">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Calculadora de Eficiência de Plantio</title>
-    
-    <!-- Manifesto do PWA -->
-    <link rel="manifest" href="manifest.json">
-    
-    <!-- Ícone do App -->
-    <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192x192.png">
-    
-    <!-- Meta Tags do PWA -->
-    <meta name="theme-color" content="#4CAF50">
-    <meta name="description" content="Calculadora de Eficiência de Plantio para análise de sementes. Use offline!">
-    
-    <!-- Estilos -->
+    <title>Calculadora de Eficiência de Plantio - BRG Treinamentos</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.classList.add('dark');
+        }
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', event => {
+            if (event.matches) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        });
+    </script>
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            padding: 20px;
-            background-color: #f0f8f5;
+        .gradient-red {
+            background: linear-gradient(135deg, #DC2626 0%, #B91C1C 100%);
         }
-        h1 {
-            color: #4CAF50;
+        .gradient-black {
+            background: linear-gradient(135deg, #1F1F1F 0%, #374151 100%);
         }
-        button {
-            background-color: #4CAF50;
+        .tab-active {
+            background: linear-gradient(135deg, #DC2626 0%, #B91C1C 100%);
             color: white;
-            padding: 10px;
-            border: none;
-            cursor: pointer;
         }
-        button:hover {
-            background-color: #45a049;
+        .tab-inactive {
+            background: #f3f4f6;
+            color: #6b7280;
+        }
+        .dark .tab-inactive {
+            background: #374151;
+            color: #9ca3af;
+        }
+        .simulador-tooltip {
+            position: absolute;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            pointer-events: none;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s;
         }
     </style>
-<script src="https://puc.poecdn.net/authenticated_preview_page/syncedState.bd4eeeb8e8e02052ee92.js"></script></head>
-<body>
-    <h1>🌱 Calculadora de Eficiência de Plantio</h1>
-    <p>Analise a eficiência do plantio com base na localização das sementes.</p>
+<script src="https://puc.poecdn.net/authenticated_preview_page/syncedState.bd4eeeb8e8e02052ee92.js"></script><script src="https://puc.poecdn.net/authenticated_preview_page/syncedState.bd4eeeb8e8e02052ee92.js"></script></head>
+<body class="bg-gray-100 dark:bg-gray-900 text-gray-900 dark:text-gray-100 min-h-screen transition-colors duration-300">
     
-    <!-- Conteúdo do App -->
-    <!-- Aqui insira o conteúdo da calculadora, como os campos e botões existentes no HTML original -->
+    <!-- Header -->
+    <header class="gradient-red text-white shadow-lg">
+        <div class="container mx-auto px-4 py-6">
+            <div class="text-center">
+                <h1 class="text-3xl md:text-4xl font-bold mb-2">🌱Calculadora de Eficiência de Plantio</h1>
+                <p class="text-red-100 mb-2">Analise a eficiência do plantio com base na localização das sementes</p>
+                <div class="bg-white bg-opacity-20 rounded-lg px-4 py-2 flex justify-between items-center w-full max-w-md mx-auto">
+                    <p class="text-white font-bold text-xl">🚜 PROFARM</p>
+                    <p class="text-white font-bold text-xl">🎓 BRG TREINAMENTOS</p>
+                </div>
+            </div>
+        </div>
+    </header>
 
-    <!-- Simulação de Distribuição -->
-    <section>
-        <h2>📊 Simulador Visual de Distribuição</h2>
-        <!-- Adicione o conteúdo correspondente -->
-    </section>
+    <div class="container mx-auto px-2 sm:px-4 py-4 sm:py-8 max-w-6xl">
+        
+        <!-- Tabs Navigation -->
+        <div class="flex flex-col sm:flex-row bg-white dark:bg-gray-800 rounded-lg shadow-lg mb-4 sm:mb-8 overflow-hidden">
+            <button id="tab1" class="tab-active flex-1 px-3 sm:px-6 py-3 sm:py-4 font-medium transition-all duration-200 text-sm sm:text-base min-h-[48px]" onclick="switchTab(1)">
+                📊 Eficiência de Plantio
+            </button>
+            <button id="tab2" class="tab-inactive flex-1 px-3 sm:px-6 py-3 sm:py-4 font-medium transition-all duration-200 text-sm sm:text-base min-h-[48px]" onclick="switchTab(2)">
+                ⚙️ Parâmetros Básicos
+            </button>
+            <button id="tab3" class="tab-inactive flex-1 px-3 sm:px-6 py-3 sm:py-4 font-medium transition-all duration-200 text-sm sm:text-base min-h-[48px]" onclick="switchTab(3)">
+                🌾 Sementes Expostas
+            </button>
+        </div>
+
+        <!-- Tab 1: Análise Completa -->
+        <div id="content1" class="tab-content">
+            <!-- Mensagem de erro -->
+            <div id="mensagemErro1" class="hidden bg-red-500 text-white p-4 mb-4 rounded-lg"></div>
+
+            <!-- Formulário Principal -->
+            <div class="gradient-black rounded-lg shadow-xl p-6 text-white">
+                <h2 class="text-2xl font-bold mb-6 flex items-center">
+                    📊 Dados do Plantio
+                </h2>
+                
+                <form id="calculatorForm1" class="space-y-6">
+
+                    <!-- Número da Coleta -->
+                    <div>
+                        <label class="block text-sm font-medium mb-2">
+                            📝 Número da Coleta
+                        </label>
+                        <input type="text" id="numeroColeta1" placeholder="Exemplo: COL-001, C-2024-001" class="w-full px-4 py-3 text-base bg-gray-800 border border-gray-600 rounded-lg text-white focus:ring-2 focus:ring-red-500 focus:border-transparent">
+                    </div>
+
+                    <!-- Talhão -->
+                    <div>
+                        <label class="block text-sm font-medium mb-2">
+                            🗺️ Talhão
+                        </label>
+                        <input type="text" id="talhao1" placeholder="Exemplo: T1, Talhão A, Setor 5" class="w-full px-4 py-3 text-base bg-gray-800 border border-gray-600 rounded-lg text-white focus:ring-2 focus:ring-red-500 focus:border-transparent">
+                    </div>
+
+                    <!-- Data do Levantamento -->
+                    <div>
+                        <label class="block text-sm font-medium mb-2">
+                            📅 Data do Levantamento
+                        </label>
+                        <input type="date" id="dataLevantamento1" class="w-full px-4 py-3 text-base bg-gray-800 border border-gray-600 rounded-lg text-white focus:ring-2 focus:ring-red-500 focus:border-transparent">
+                    </div>
+
+                    <!-- Técnico Responsável -->
+                    <div>
+                        <label class="block text-sm font-medium mb-2">
+                            👤 Técnico Responsável
+                        </label>
+                        <input type="text" id="tecnicoResponsavel1" placeholder="Nome do técnico responsável pelo levantamento" class="w-full px-4 py-3 text-base bg-gray-800 border border-gray-600 rounded-lg text-white focus:ring-2 focus:ring-red-500 focus:border-transparent">
+                    </div>
+
+                    <!-- Tipo de Cultura -->
+                    <div>
+                        <label class="block text-sm font-medium mb-2">
+                            🌾 Tipo de Cultura
+                        </label>
+                        <select id="tipoCultura1" class="w-full px-4 py-3 text-base bg-gray-800 border border-gray-600 rounded-lg text-white focus:ring-2 focus:ring-red-500 focus:border-transparent">
+                            <option value="">Selecione o tipo de cultura</option>
+                            <option value="Soja">Soja</option>
+                            <option value="Milho">Milho</option>
+                            <option value="Feijão">Feijão</option>
+                            <option value="Algodão">Algodão</option>
+                            <option value="Trigo">Trigo</option>
+                            <option value="Sorgo">Sorgo</option>
+                            <option value="Girassol">Girassol</option>
+                            <option value="Amendoim">Amendoim</option>
+                            <option value="Outros">Outros</option>
+                        </select>
+                    </div>
+
+                    <!-- Cultivar -->
+                    <div>
+                        <label class="block text-sm font-medium mb-2">
+                            🌱 Cultivar
+                        </label>
+                        <input type="text" id="cultivar1" placeholder="Exemplo: BRS 1010, DKB 290, etc." class="w-full px-4 py-3 text-base bg-gray-800 border border-gray-600 rounded-lg text-white focus:ring-2 focus:ring-red-500 focus:border-transparent">
+                    </div>
+
+                    <!-- Velocidade -->
+                    <div>
+                        <label class="block text-sm font-medium mb-2">
+                            🚜 Velocidade (km/h)
+                        </label>
+                        <input type="number" id="velocidade1" step="0.1" min="0" placeholder="Exemplo: 8.5" class="w-full px-4 py-3 text-base bg-gray-800 border border-gray-600 rounded-lg text-white focus:ring-2 focus:ring-red-500 focus:border-transparent">
+                    </div>
+
+                    <!-- Tipo de Terreno -->
+                    <div>
+                        <label class="block text-sm font-medium mb-2">
+                            🌍 Tipo de Terreno
+                        </label>
+                        <select id="tipoTerreno1" class="w-full px-4 py-3 text-base bg-gray-800 border border-gray-600 rounded-lg text-white focus:ring-2 focus:ring-red-500 focus:border-transparent">
+                            <option value="">Selecione o tipo de terreno</option>
+                            <option value="Plano">Plano</option>
+                            <option value="Ondulado">Ondulado</option>
+                            <option value="Montanhoso">Montanhoso</option>
+                            <option value="Irrigado">Irrigado</option>
+                            <option value="Sequeiro">Sequeiro</option>
+                        </select>
+                    </div>
+
+                    <!-- Estabilidade -->
+                    <div>
+                        <label class="block text-sm font-medium mb-2">
+                            ⚖️ Estabilidade do Equipamento
+                        </label>
+                        <select id="estabilidade1" class="w-full px-4 py-3 text-base bg-gray-800 border border-gray-600 rounded-lg text-white focus:ring-2 focus:ring-red-500 focus:border-transparent">
+                            <option value="">Selecione a estabilidade</option>
+                            <option value="Excelente">Excelente</option>
+                            <option value="Boa">Boa</option>
+                            <option value="Regular">Regular</option>
+                            <option value="Ruim">Ruim</option>
+                        </select>
+                    </div>
+
+                    <!-- Pressão dos Carrinhos -->
+                    <div>
+                        <label class="block text-sm font-medium mb-2">
+                            🔧 Pressão dos Carrinhos
+                        </label>
+                        <select id="pressaoCorrinhos1" class="w-full px-4 py-3 text-base bg-gray-800 border border-gray-600 rounded-lg text-white focus:ring-2 focus:ring-red-500 focus:border-transparent">
+                            <option value="">Selecione a pressão</option>
+                            <option value="Livre">Livre</option>
+                            <option value="Baixa">Baixa</option>
+                            <option value="Média">Média</option>
+                            <option value="Alta">Alta</option>
+                            <option value="Total">Total</option>
+                        </select>
+                    </div>
+
+                    <!-- Profundidade -->
+                    <div>
+                        <label class="block text-sm font-medium mb-2">
+                            📏 Profundidade de Plantio (cm)
+                        </label>
+                        <input type="number" id="profundidade1" step="0.1" min="0" placeholder="Exemplo: 3.5" class="w-full px-4 py-3 text-base bg-gray-800 border border-gray-600 rounded-lg text-white focus:ring-2 focus:ring-red-500 focus:border-transparent">
+                    </div>
+
+                    <!-- Pulverizador de Sulco -->
+                    <div>
+                        <label class="block text-sm font-medium mb-2">
+                            💧 Possui Pulverizador de Sulco
+                        </label>
+                        <select id="pulverizadorSulco1" class="w-full px-4 py-3 text-base bg-gray-800 border border-gray-600 rounded-lg text-white focus:ring-2 focus:ring-red-500 focus:border-transparent">
+                            <option value="">Selecione uma opção</option>
+                            <option value="Sim">Sim</option>
+                            <option value="Não">Não</option>
+                        </select>
+                    </div>
+
+                    <!-- Interferência de Solo no Canote -->
+                    <div>
+                        <label class="block text-sm font-medium mb-2">
+                            🌪️ Interferência de Solo no Canote de Sementes
+                        </label>
+                        <select id="interferenciaSolo1" class="w-full px-4 py-3 text-base bg-gray-800 border border-gray-600 rounded-lg text-white focus:ring-2 focus:ring-red-500 focus:border-transparent">
+                            <option value="">Selecione uma opção</option>
+                            <option value="Sim">Sim</option>
+                            <option value="Não">Não</option>
+                            <option value="Parcial">Parcial</option>
+                        </select>
+                    </div>
+
+
+
+                    <!-- Espaçamento entre Linhas -->
+                    <div>
+                        <label class="block text-sm font-medium mb-2">
+                            📏 Espaçamento entre Linhas (cm)
+                        </label>
+                        <input type="number" id="espacamentoLinhas1" step="0.1" min="0" placeholder="Exemplo: 45" class="w-full px-4 py-3 text-base bg-gray-800 border border-gray-600 rounded-lg text-white focus:ring-2 focus:ring-red-500 focus:border-transparent" oninput="calcularTotalSementes10m()">
+                    </div>
+
+                    <!-- Sementes por Metro -->
+                    <div>
+                        <label class="block text-sm font-medium mb-2">
+                            🌱 Sementes por Metro
+                        </label>
+                        <input type="number" id="sementesPorMetro1" step="0.01" min="0" placeholder="Exemplo: 12.50" class="w-full px-4 py-3 text-base bg-gray-800 border border-gray-600 rounded-lg text-white focus:ring-2 focus:ring-red-500 focus:border-transparent" oninput="calcularTotalSementes10m()">
+                    </div>
+
+                    <!-- Sementes por Hectare (calculado automaticamente) -->
+                    <div>
+                        <label class="block text-sm font-medium mb-2">
+                            📊 Sementes por Hectare (Calculado)
+                        </label>
+                        <input type="number" id="totalSementes10m1" readonly="" class="w-full px-4 py-3 text-base bg-gray-700 border border-gray-600 rounded-lg text-gray-300 cursor-not-allowed" placeholder="Calculado automaticamente">
+                        <p class="text-xs text-gray-400 mt-1">Cálculo: (Sementes por metro ÷ Espaçamento em metros) × 10.000m²</p>
+                    </div>
+
+                    <!-- Observações -->
+                    <div>
+                        <label class="block text-sm font-medium mb-2">
+                            📝 Observações Gerais
+                        </label>
+                        <textarea id="observacoes1" rows="3" placeholder="Outras informações relevantes sobre o plantio..." class="w-full px-4 py-3 text-base bg-gray-800 border border-gray-600 rounded-lg text-white focus:ring-2 focus:ring-red-500 focus:border-transparent"></textarea>
+                    </div>
+
+                    <!-- Botões -->
+                    <div class="flex gap-3">
+                        <button type="submit" class="flex-1 gradient-red hover:bg-red-700 text-white font-medium py-3 px-6 rounded-lg transition-all duration-200 transform hover:scale-105">
+                            📊 Salvar Dados
+                        </button>
+                        <button type="button" onclick="limparFormulario(1)" class="px-6 py-3 bg-gray-600 hover:bg-gray-500 text-white rounded-lg transition-colors">
+                            🗑️ Limpar
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Resultados Tab 1 -->
+            <div id="resultados1" class="hidden mt-8">
+                <div class="bg-white dark:bg-gray-800 rounded-lg shadow-xl p-6">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-3">
+                        <h2 class="text-xl sm:text-2xl font-bold text-red-600">📊 Dados Salvos</h2>
+                        <button onclick="exportarResultados(1)" class="gradient-red hover:bg-red-700 text-white font-medium py-3 px-4 rounded-lg transition-all duration-200 w-full sm:w-auto min-h-[48px]">
+                            📄 Exportar Relatório
+                        </button>
+                    </div>
+                    
+                    <!-- Informações do Plantio -->
+                    <div id="informacoesAdicionais1">
+                        <h3 class="text-lg font-semibold mb-3 text-gray-700 dark:text-gray-300">📋 Informações do Plantio</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div id="infoNumeroColeta1" class="text-sm"></div>
+                            <div id="infoTalhao1" class="text-sm"></div>
+                            <div id="infoDataLevantamento1" class="text-sm"></div>
+                            <div id="infoTecnicoResponsavel1" class="text-sm"></div>
+                            <div id="infoTipoCultura1" class="text-sm"></div>
+                            <div id="infoCultivar1" class="text-sm"></div>
+                            <div id="infoVelocidade1" class="text-sm"></div>
+                            <div id="infoTipoTerreno1" class="text-sm"></div>
+                            <div id="infoEstabilidade1" class="text-sm"></div>
+                            <div id="infoPressaoCorrinhos1" class="text-sm"></div>
+                            <div id="infoProfundidade1" class="text-sm"></div>
+                            <div id="infoPulverizadorSulco1" class="text-sm"></div>
+                            <div id="infoInterferenciaSolo1" class="text-sm"></div>
+                            <div id="infoSementesPorHectare1" class="text-sm"></div>
+                            <div id="infoEspacamentoLinhas1" class="text-sm"></div>
+                            <div id="infoTotalSementes10m1" class="text-sm"></div>
+                            <div id="infoObservacoes1" class="text-sm col-span-1 md:col-span-2"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 2: Parâmetros Básicos -->
+        <div id="content2" class="tab-content hidden">
+            <!-- Mensagem de erro -->
+            <div id="mensagemErro2" class="hidden bg-red-500 text-white p-4 mb-4 rounded-lg"></div>
+
+            <!-- Formulário Básico -->
+            <div class="gradient-black rounded-lg shadow-xl p-6 text-white">
+                <h2 class="text-2xl font-bold mb-6 flex items-center">
+                    ⚙️ Parâmetros Básicos de Plantio
+                </h2>
+                
+                <form id="calculatorForm2" class="space-y-6">
+                    
+                    <!-- Localização das Sementes -->
+                    <div>
+                        <label class="block text-sm font-medium mb-2">
+                            Localização das Sementes (em cm, separadas por vírgula)
+                        </label>
+                        <textarea id="localizacaoSementes2" rows="4" placeholder="Exemplo: 10, 20, 30, 45, 50" class="w-full px-4 py-3 text-base bg-gray-800 border border-gray-600 rounded-lg text-white focus:ring-2 focus:ring-red-500 focus:border-transparent" required=""></textarea>
+                    </div>
+
+                    <!-- Necessidade de Sementes por Metro -->
+                    <div>
+                        <label class="block text-sm font-medium mb-2">
+                            Necessidade de Sementes por Metro (sementes/m)
+                        </label>
+                        <input type="number" id="sementesPorMetro2" step="0.01" min="0.01" placeholder="Exemplo: 10.50" class="w-full px-4 py-3 text-base bg-gray-800 border border-gray-600 rounded-lg text-white focus:ring-2 focus:ring-red-500 focus:border-transparent" required="">
+                    </div>
+
+                    <!-- Botões -->
+                    <div class="flex gap-3">
+                        <button type="submit" class="flex-1 gradient-red hover:bg-red-700 text-white font-medium py-3 px-6 rounded-lg transition-all duration-200 transform hover:scale-105">
+                            📊 Calcular Eficiência
+                        </button>
+                        <button type="button" onclick="limparFormulario(2)" class="px-6 py-3 bg-gray-600 hover:bg-gray-500 text-white rounded-lg transition-colors">
+                            🗑️ Limpar
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Resultados Tab 2 -->
+            <div id="resultados2" class="hidden mt-8">
+                <div class="bg-white dark:bg-gray-800 rounded-lg shadow-xl p-6">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-3">
+                        <h2 class="text-xl sm:text-2xl font-bold text-red-600">📊 Resultados</h2>
+                        <button onclick="exportarResultados(2)" class="gradient-red hover:bg-red-700 text-white font-medium py-3 px-4 rounded-lg transition-all duration-200 w-full sm:w-auto min-h-[48px]">
+                            📄 Exportar Relatório
+                        </button>
+                    </div>
+                    
+                    <!-- Simulador Visual -->
+                    <div class="mb-8 p-6 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                        <h3 class="text-lg font-semibold mb-4 text-gray-700 dark:text-gray-300">🎯 Simulador Visual de Distribuição</h3>
+                        <div id="simuladorContainer" class="w-full overflow-x-auto">
+                            <svg id="simuladorSVG" width="100%" height="200" class="border border-gray-300 dark:border-gray-600 rounded bg-white dark:bg-gray-800">
+                                <!-- O conteúdo será gerado dinamicamente -->
+                            </svg>
+                        </div>
+                        <div class="mt-4 flex flex-wrap gap-4 text-sm">
+                            <div class="flex items-center gap-2">
+                                <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+                                <span class="text-gray-700 dark:text-gray-300">Distância Normal</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <div class="w-3 h-3 bg-yellow-500 rounded-full"></div>
+                                <span class="text-gray-700 dark:text-gray-300">Dupla (≤50% da ideal)</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <div class="w-3 h-3 bg-red-500 rounded-full"></div>
+                                <span class="text-gray-700 dark:text-gray-300">Falha (≥150% da ideal)</span>
+                            </div>
+                        </div>
+                        <div class="mt-2 text-xs text-gray-600 dark:text-gray-400">
+                            <p><strong>Instruções:</strong> Passe o mouse sobre as sementes para ver detalhes. A linha representa 1 metro de plantio em escala.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Resultados da Eficiência -->
+                    <div class="space-y-3">
+                        <p id="resultadoDistancias2" class="text-lg"></p>
+                        <p id="resultadoDuplas2" class="text-lg"></p>
+                        <p id="resultadoFalhas2" class="text-lg"></p>
+                        <p id="resultadoCV2" class="text-lg"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 3: Sementes Expostas -->
+        <div id="content3" class="tab-content hidden">
+            <!-- Mensagem de erro -->
+            <div id="mensagemErro3" class="hidden bg-red-500 text-white p-4 mb-4 rounded-lg"></div>
+
+            <!-- Formulário Sementes Expostas -->
+            <div class="gradient-black rounded-lg shadow-xl p-6 text-white">
+                <h2 class="text-2xl font-bold mb-6 flex items-center">
+                    🌾 Calculadora de Sementes Expostas
+                </h2>
+                
+                <form id="calculatorForm3" class="space-y-6">
+                    
+                    <!-- Sementes Expostas em 10m -->
+                    <div>
+                        <label class="block text-sm font-medium mb-2">
+                            Número de Sementes Expostas em 10 metros
+                        </label>
+                        <input type="number" id="sementesExpostas3" step="1" min="0" placeholder="Exemplo: 15" class="w-full px-4 py-3 text-base bg-gray-800 border border-gray-600 rounded-lg text-white focus:ring-2 focus:ring-red-500 focus:border-transparent" required="">
+                    </div>
+
+                    <!-- Total de Sementes Plantadas em 10m -->
+                    <div>
+                        <label class="block text-sm font-medium mb-2">
+                            Total de Sementes Plantadas em 10 metros
+                        </label>
+                        <input type="number" id="totalSementes3" step="1" min="1" placeholder="Exemplo: 100" class="w-full px-4 py-3 text-base bg-gray-800 border border-gray-600 rounded-lg text-white focus:ring-2 focus:ring-red-500 focus:border-transparent" required="">
+                    </div>
+
+                    <!-- Botões -->
+                    <div class="flex gap-3">
+                        <button type="submit" class="flex-1 gradient-red hover:bg-red-700 text-white font-medium py-3 px-6 rounded-lg transition-all duration-200 transform hover:scale-105">
+                            🌾 Calcular Sementes Expostas
+                        </button>
+                        <button type="button" onclick="limparFormulario(3)" class="px-6 py-3 bg-gray-600 hover:bg-gray-500 text-white rounded-lg transition-colors">
+                            🗑️ Limpar
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Resultados Tab 3 -->
+            <div id="resultados3" class="hidden mt-8">
+                <div class="bg-white dark:bg-gray-800 rounded-lg shadow-xl p-6">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-3">
+                        <h2 class="text-lg sm:text-2xl font-bold text-red-600">🌾 Resultados - Sementes Expostas</h2>
+                        <button onclick="exportarResultados(3)" class="gradient-red hover:bg-red-700 text-white font-medium py-3 px-4 rounded-lg transition-all duration-200 w-full sm:w-auto min-h-[48px]">
+                            📄 Exportar Relatório
+                        </button>
+                    </div>
+                    
+                    <!-- Resultados -->
+                    <div class="space-y-3">
+                        <p id="percentualExpostas3" class="text-lg"></p>
+                        <p id="sementesPorHectare3" class="text-lg"></p>
+                        <p id="densidadePlantio3" class="text-lg"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Tooltip para o simulador -->
+    <div id="simuladorTooltip" class="simulador-tooltip"></div>
 
     <script>
-        // Registre o Service Worker
-        if ('serviceWorker' in navigator) {
-            navigator.serviceWorker.register('service-worker.js')
-                .then(() => console.log('Service Worker registrado com sucesso.'))
-                .catch(error => console.error('Erro ao registrar o Service Worker:', error));
+        // Controle de Abas
+        function switchTab(tabNumber) {
+            // Esconder todas as abas
+            for (let i = 1; i <= 3; i++) {
+                document.getElementById(`content${i}`).classList.add('hidden');
+                document.getElementById(`tab${i}`).classList.remove('tab-active');
+                document.getElementById(`tab${i}`).classList.add('tab-inactive');
+            }
+            
+            // Mostrar a aba selecionada
+            document.getElementById(`content${tabNumber}`).classList.remove('hidden');
+            document.getElementById(`tab${tabNumber}`).classList.remove('tab-inactive');
+            document.getElementById(`tab${tabNumber}`).classList.add('tab-active');
+        }
+
+        // Event Listeners para os formulários
+        document.getElementById('calculatorForm1').addEventListener('submit', function(e) {
+            e.preventDefault();
+            salvarDados();
+        });
+
+        document.getElementById('calculatorForm2').addEventListener('submit', function(e) {
+            e.preventDefault();
+            calcularEficiencia(2);
+        });
+
+        document.getElementById('calculatorForm3').addEventListener('submit', function(e) {
+            e.preventDefault();
+            calcularSementesExpostas();
+        });
+
+        // Função para desenhar o simulador visual
+        function desenharSimulador(sementes, distanciaIdeal, distancias) {
+            const svg = document.getElementById('simuladorSVG');
+            const container = document.getElementById('simuladorContainer');
+            const tooltip = document.getElementById('simuladorTooltip');
+            
+            // Limpar SVG
+            svg.innerHTML = '';
+            
+            if (sementes.length === 0) return;
+            
+            // Dimensões fixas para escala realista
+            const svgHeight = 200;
+            const margin = 80;
+            const lineY = svgHeight / 2;
+            
+            // Escala realista: 1 metro = 100cm representado em pixels
+            // Usar 6 pixels por centímetro para boa visualização
+            const pixelsPorCm = 6;
+            
+            // Determinar a extensão a ser mostrada (sempre incluir pelo menos 100cm para referência)
+            const minPos = Math.min(...sementes);
+            const maxPos = Math.max(...sementes);
+            const extensaoSementes = maxPos - minPos;
+            
+            // Calcular a extensão total a mostrar (mínimo 100cm)
+            const extensaoTotal = Math.max(100, extensaoSementes + 20); // +20cm de margem nas bordas
+            const svgWidth = extensaoTotal * pixelsPorCm + 2 * margin;
+            
+            // Calcular posição inicial para centralizar as sementes
+            const inicioEscala = Math.min(0, minPos - 10); // Começar 10cm antes da primeira semente ou no zero
+            
+            // Atualizar largura do SVG
+            svg.setAttribute('width', svgWidth);
+            
+            // Desenhar linha principal de referência
+            const linha = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+            linha.setAttribute('x1', margin);
+            linha.setAttribute('y1', lineY);
+            linha.setAttribute('x2', svgWidth - margin);
+            linha.setAttribute('y2', lineY);
+            linha.setAttribute('stroke', '#1F2937');
+            linha.setAttribute('stroke-width', '3');
+            svg.appendChild(linha);
+            
+            // Adicionar marcações realistas de distância
+            const inicioMarcacao = Math.floor(inicioEscala / 5) * 5; // Arredondar para múltiplo de 5
+            const fimMarcacao = inicioMarcacao + extensaoTotal + 10;
+            
+            for (let cm = inicioMarcacao; cm <= fimMarcacao; cm += 5) {
+                const x = margin + (cm - inicioEscala) * pixelsPorCm;
+                
+                if (x >= margin && x <= svgWidth - margin) {
+                    // Marcação maior a cada 10cm, menor a cada 5cm
+                    const alturaLinha = (cm % 10 === 0) ? 12 : 8;
+                    const marcacao = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                    marcacao.setAttribute('x1', x);
+                    marcacao.setAttribute('y1', lineY - alturaLinha/2);
+                    marcacao.setAttribute('x2', x);
+                    marcacao.setAttribute('y2', lineY + alturaLinha/2);
+                    marcacao.setAttribute('stroke', '#6B7280');
+                    marcacao.setAttribute('stroke-width', cm % 10 === 0 ? '2' : '1');
+                    svg.appendChild(marcacao);
+                    
+                    // Adicionar texto apenas a cada 10cm
+                    if (cm % 10 === 0) {
+                        const texto = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                        texto.setAttribute('x', x);
+                        texto.setAttribute('y', lineY + 25);
+                        texto.setAttribute('text-anchor', 'middle');
+                        texto.setAttribute('font-size', '11');
+                        texto.setAttribute('font-weight', 'bold');
+                        texto.setAttribute('fill', '#374151');
+                        texto.textContent = cm + 'cm';
+                        svg.appendChild(texto);
+                    }
+                }
+            }
+            
+            // Desenhar linha de distância ideal entre sementes
+            if (distanciaIdeal > 0) {
+                const xInicial = margin + (Math.max(0, -inicioEscala) + 5) * pixelsPorCm;
+                const xFinal = xInicial + distanciaIdeal * pixelsPorCm;
+                
+                if (xFinal <= svgWidth - margin) {
+                    // Linha da distância ideal
+                    const linhaIdeal = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                    linhaIdeal.setAttribute('x1', xInicial);
+                    linhaIdeal.setAttribute('y1', lineY + 40);
+                    linhaIdeal.setAttribute('x2', xFinal);
+                    linhaIdeal.setAttribute('y2', lineY + 40);
+                    linhaIdeal.setAttribute('stroke', '#059669');
+                    linhaIdeal.setAttribute('stroke-width', '3');
+                    linhaIdeal.setAttribute('stroke-dasharray', '5,5');
+                    svg.appendChild(linhaIdeal);
+                    
+                    // Texto da distância ideal
+                    const textoIdeal = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                    textoIdeal.setAttribute('x', (xInicial + xFinal) / 2);
+                    textoIdeal.setAttribute('y', lineY + 55);
+                    textoIdeal.setAttribute('text-anchor', 'middle');
+                    textoIdeal.setAttribute('font-size', '10');
+                    textoIdeal.setAttribute('font-weight', 'bold');
+                    textoIdeal.setAttribute('fill', '#059669');
+                    textoIdeal.textContent = `Distância ideal: ${distanciaIdeal.toFixed(1)}cm`;
+                    svg.appendChild(textoIdeal);
+                }
+            }
+            
+            // Desenhar sementes com posições reais
+            sementes.forEach((posicao, index) => {
+                // Calcular posição X real baseada na escala
+                const x = margin + (posicao - inicioEscala) * pixelsPorCm;
+                
+                // Determinar cor baseada na classificação das distâncias
+                let cor = '#10B981'; // Verde (normal)
+                let classificacao = 'NORMAL';
+                if (index > 0) {
+                    const distanciaAnterior = distancias[index - 1];
+                    if (distanciaAnterior <= 0.5 * distanciaIdeal) {
+                        cor = '#F59E0B'; // Amarelo (dupla)
+                        classificacao = 'DUPLA';
+                    } else if (distanciaAnterior >= 1.5 * distanciaIdeal) {
+                        cor = '#EF4444'; // Vermelho (falha)
+                        classificacao = 'FALHA';
+                    }
+                }
+                
+                // Criar círculo para semente (tamanho proporcional à escala)
+                const raio = Math.max(4, pixelsPorCm * 0.8); // Semente com tamanho realista
+                const circulo = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                circulo.setAttribute('cx', x);
+                circulo.setAttribute('cy', lineY);
+                circulo.setAttribute('r', raio);
+                circulo.setAttribute('fill', cor);
+                circulo.setAttribute('stroke', '#FFFFFF');
+                circulo.setAttribute('stroke-width', '2');
+                circulo.style.cursor = 'pointer';
+                
+                // Adicionar eventos de tooltip com informações precisas
+                circulo.addEventListener('mouseenter', function(e) {
+                    const distanciaAnterior = index > 0 ? distancias[index - 1] : null;
+                    const proximaDistancia = index < distancias.length ? distancias[index] : null;
+                    
+                    let tooltipText = `🌱 Semente ${index + 1}\n📍 Posição: ${posicao.toFixed(1)} cm`;
+                    
+                    if (distanciaAnterior !== null) {
+                        tooltipText += `\n📏 Distância da anterior: ${distanciaAnterior.toFixed(1)} cm`;
+                        tooltipText += `\n📊 Classificação: ${classificacao}`;
+                        
+                        // Mostrar percentual em relação à distância ideal
+                        const percentualIdeal = (distanciaAnterior / distanciaIdeal * 100).toFixed(0);
+                        tooltipText += `\n📈 ${percentualIdeal}% da distância ideal`;
+                    }
+                    
+                    if (proximaDistancia !== null) {
+                        tooltipText += `\n📏 Distância para próxima: ${proximaDistancia.toFixed(1)} cm`;
+                    }
+                    
+                    tooltip.textContent = tooltipText;
+                    tooltip.style.opacity = '1';
+                    tooltip.style.left = (e.pageX + 10) + 'px';
+                    tooltip.style.top = (e.pageY - 10) + 'px';
+                });
+                
+                circulo.addEventListener('mouseleave', function() {
+                    tooltip.style.opacity = '0';
+                });
+                
+                circulo.addEventListener('mousemove', function(e) {
+                    tooltip.style.left = (e.pageX + 10) + 'px';
+                    tooltip.style.top = (e.pageY - 10) + 'px';
+                });
+                
+                svg.appendChild(circulo);
+                
+                // Adicionar número da semente
+                const numero = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                numero.setAttribute('x', x);
+                numero.setAttribute('y', lineY - raio - 5);
+                numero.setAttribute('text-anchor', 'middle');
+                numero.setAttribute('font-size', '10');
+                numero.setAttribute('font-weight', 'bold');
+                numero.setAttribute('fill', '#1F2937');
+                numero.textContent = index + 1;
+                svg.appendChild(numero);
+                
+                // Adicionar linha de conexão entre sementes consecutivas
+                if (index > 0) {
+                    const xAnterior = margin + (sementes[index - 1] - inicioEscala) * pixelsPorCm;
+                    const linhaConexao = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                    linhaConexao.setAttribute('x1', xAnterior);
+                    linhaConexao.setAttribute('y1', lineY - 20);
+                    linhaConexao.setAttribute('x2', x);
+                    linhaConexao.setAttribute('y2', lineY - 20);
+                    linhaConexao.setAttribute('stroke', cor);
+                    linhaConexao.setAttribute('stroke-width', '2');
+                    linhaConexao.setAttribute('opacity', '0.7');
+                    svg.appendChild(linhaConexao);
+                    
+                    // Adicionar texto da distância no meio da linha
+                    const textoDistancia = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                    textoDistancia.setAttribute('x', (xAnterior + x) / 2);
+                    textoDistancia.setAttribute('y', lineY - 25);
+                    textoDistancia.setAttribute('text-anchor', 'middle');
+                    textoDistancia.setAttribute('font-size', '8');
+                    textoDistancia.setAttribute('font-weight', 'bold');
+                    textoDistancia.setAttribute('fill', cor);
+                    textoDistancia.textContent = distancias[index - 1].toFixed(1) + 'cm';
+                    svg.appendChild(textoDistancia);
+                }
+            });
+            
+            // Adicionar título descritivo
+            const titulo = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+            titulo.setAttribute('x', svgWidth / 2);
+            titulo.setAttribute('y', 25);
+            titulo.setAttribute('text-anchor', 'middle');
+            titulo.setAttribute('font-size', '14');
+            titulo.setAttribute('font-weight', 'bold');
+            titulo.setAttribute('fill', '#1F2937');
+            titulo.textContent = `Simulação Realista - ${sementes.length} sementes (Escala: 1cm = ${pixelsPorCm}px)`;
+            svg.appendChild(titulo);
+            
+            // Adicionar informações técnicas
+            const infoTecnica = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+            infoTecnica.setAttribute('x', margin);
+            infoTecnica.setAttribute('y', svgHeight - 10);
+            infoTecnica.setAttribute('font-size', '10');
+            infoTecnica.setAttribute('fill', '#6B7280');
+            infoTecnica.textContent = `Faixa mostrada: ${inicioEscala.toFixed(0)}cm a ${(inicioEscala + extensaoTotal).toFixed(0)}cm | Distância ideal: ${distanciaIdeal.toFixed(1)}cm | Total: ${extensaoSementes.toFixed(1)}cm de plantio`;
+            svg.appendChild(infoTecnica);
+        }
+
+        // Função principal de cálculo de eficiência (Tabs 1 e 2)
+        function calcularEficiencia(tab) {
+            const mensagemErro = document.getElementById(`mensagemErro${tab}`);
+            mensagemErro.classList.add('hidden');
+            mensagemErro.textContent = '';
+
+            const sementesInput = document.getElementById(`localizacaoSementes${tab}`).value;
+            const sementesPorMetro = parseFloat(document.getElementById(`sementesPorMetro${tab}`).value);
+
+            if (!sementesInput || isNaN(sementesPorMetro) || sementesPorMetro <= 0) {
+                exibirErro('Por favor, preencha todos os campos corretamente.', tab);
+                return;
+            }
+
+            // Converter entrada de localização em um array de números
+            const sementes = sementesInput.split(',').map(s => parseFloat(s.trim())).filter(n => !isNaN(n)).sort((a, b) => a - b);
+
+            if (sementes.length < 2) {
+                exibirErro('Insira pelo menos duas localizações de sementes.', tab);
+                return;
+            }
+
+            // Calcular distâncias entre sementes consecutivas
+            const distancias = [];
+            for (let i = 1; i < sementes.length; i++) {
+                distancias.push(sementes[i] - sementes[i - 1]);
+            }
+
+            // Cálculo da distância ideal entre sementes
+            const distanciaIdeal = 100 / sementesPorMetro; // 100 cm = 1 metro
+
+            // Classificar distâncias como dupla ou falha
+            let duplas = 0, falhas = 0;
+            distancias.forEach(distancia => {
+                if (distancia <= 0.5 * distanciaIdeal) {
+                    duplas++;
+                } else if (distancia >= 1.5 * distanciaIdeal) {
+                    falhas++;
+                }
+            });
+
+            // Cálculo do coeficiente de variação (CV)
+            const mediaDistancias = distancias.reduce((a, b) => a + b, 0) / distancias.length;
+            const variancia = distancias.reduce((sum, d) => sum + Math.pow(d - mediaDistancias, 2), 0) / distancias.length;
+            const desvioPadrao = Math.sqrt(variancia);
+            const coeficienteVariacao = mediaDistancias > 0 ? (desvioPadrao / mediaDistancias) * 100 : 0;
+
+            // Exibir resultados
+            const percentualDuplas = (duplas / distancias.length) * 100;
+            const percentualFalhas = (falhas / distancias.length) * 100;
+
+            document.getElementById(`resultados${tab}`).classList.remove('hidden');
+            document.getElementById(`resultadoDistancias${tab}`).textContent = `Distância ideal entre sementes: ${distanciaIdeal.toFixed(2)} cm`;
+            document.getElementById(`resultadoDuplas${tab}`).textContent = `Percentual de Duplas: ${percentualDuplas.toFixed(2)}%`;
+            document.getElementById(`resultadoFalhas${tab}`).textContent = `Percentual de Falhas: ${percentualFalhas.toFixed(2)}%`;
+            document.getElementById(`resultadoCV${tab}`).textContent = `Coeficiente de Variação (CV): ${coeficienteVariacao.toFixed(2)}%`;
+
+            // Desenhar simulador visual se for a tab 2
+            if (tab === 2) {
+                desenharSimulador(sementes, distanciaIdeal, distancias);
+            }
+
+            // Exibir informações adicionais se for a tab 1
+            if (tab === 1) {
+                exibirInformacoesAdicionais();
+            }
+        }
+
+        // Função para salvar dados (Tab 1)
+        function salvarDados() {
+            document.getElementById('resultados1').classList.remove('hidden');
+            exibirInformacoesAdicionais();
+        }
+
+        // Função para calcular sementes expostas (Tab 3)
+        function calcularSementesExpostas() {
+            const mensagemErro = document.getElementById('mensagemErro3');
+            mensagemErro.classList.add('hidden');
+            mensagemErro.textContent = '';
+
+            const sementesExpostas = parseFloat(document.getElementById('sementesExpostas3').value);
+            const totalSementes = parseFloat(document.getElementById('totalSementes3').value);
+
+            if (isNaN(sementesExpostas) || isNaN(totalSementes)) {
+                exibirErro('Por favor, preencha todos os campos corretamente.', 3);
+                return;
+            }
+
+            if (sementesExpostas < 0 || totalSementes <= 0) {
+                exibirErro('Por favor, insira valores válidos.', 3);
+                return;
+            }
+
+            // Cálculo do percentual de sementes expostas
+            const percentualExpostas = (sementesExpostas / totalSementes) * 100;
+
+            // Definir classificação baseada no percentual
+            let classificacao = '';
+            let corClassificacao = '';
+            
+            if (percentualExpostas < 0.5) {
+                classificacao = '✅ BOM';
+                corClassificacao = 'text-green-600';
+            } else if (percentualExpostas >= 0.5 && percentualExpostas <= 1.0) {
+                classificacao = '⚠️ ACEITÁVEL';
+                corClassificacao = 'text-yellow-600';
+            } else {
+                classificacao = '❌ FORA DO ACEITÁVEL';
+                corClassificacao = 'text-red-600';
+            }
+
+            // Exibir resultados
+            document.getElementById('resultados3').classList.remove('hidden');
+            document.getElementById('percentualExpostas3').innerHTML = `Percentual de Sementes Expostas: ${percentualExpostas.toFixed(2)}%`;
+            document.getElementById('sementesPorHectare3').innerHTML = `<span class="${corClassificacao} font-bold">Classificação: ${classificacao}</span>`;
+            document.getElementById('densidadePlantio3').innerHTML = `
+                <div class="mt-4 p-4 bg-gray-100 dark:bg-gray-700 rounded-lg">
+                    <h4 class="font-semibold mb-2">📋 Critérios de Avaliação:</h4>
+                    <ul class="text-sm space-y-1">
+                        <li><span class="text-green-600">✅ BOM:</span> Abaixo de 0,5%</li>
+                        <li><span class="text-yellow-600">⚠️ ACEITÁVEL:</span> Entre 0,5% e 1,0%</li>
+                        <li><span class="text-red-600">❌ FORA DO ACEITÁVEL:</span> Acima de 1,0%</li>
+                    </ul>
+                </div>
+            `;
+        }
+
+        function exibirErro(mensagem, tab) {
+            const mensagemErro = document.getElementById(`mensagemErro${tab}`);
+            mensagemErro.textContent = mensagem;
+            mensagemErro.classList.remove('hidden');
+        }
+
+        function exibirInformacoesAdicionais() {
+            const numeroColeta = document.getElementById('numeroColeta1').value;
+            const talhao = document.getElementById('talhao1').value;
+            const dataLevantamento = document.getElementById('dataLevantamento1').value;
+            const tecnicoResponsavel = document.getElementById('tecnicoResponsavel1').value;
+            const tipoCultura = document.getElementById('tipoCultura1').value;
+            const cultivar = document.getElementById('cultivar1').value;
+            const velocidade = document.getElementById('velocidade1').value;
+            const tipoTerreno = document.getElementById('tipoTerreno1').value;
+            const estabilidade = document.getElementById('estabilidade1').value;
+            const pressaoCorrinhos = document.getElementById('pressaoCorrinhos1').value;
+            const profundidade = document.getElementById('profundidade1').value;
+            const pulverizadorSulco = document.getElementById('pulverizadorSulco1').value;
+            const interferenciaSolo = document.getElementById('interferenciaSolo1').value;
+            const sementesPorHectare = document.getElementById('sementesPorHectare1').value;
+            const espacamentoLinhas = document.getElementById('espacamentoLinhas1').value;
+            const totalSementes10m = document.getElementById('totalSementes10m1').value;
+            const observacoes = document.getElementById('observacoes1').value;
+
+            document.getElementById('infoNumeroColeta1').innerHTML = numeroColeta ? 
+                `<strong>📝 Número da Coleta:</strong> ${numeroColeta}` : '';
+            
+            document.getElementById('infoTalhao1').innerHTML = talhao ? 
+                `<strong>🗺️ Talhão:</strong> ${talhao}` : '';
+
+            document.getElementById('infoDataLevantamento1').innerHTML = dataLevantamento ? 
+                `<strong>📅 Data do Levantamento:</strong> ${new Date(dataLevantamento).toLocaleDateString('pt-BR')}` : '';
+            
+            document.getElementById('infoTecnicoResponsavel1').innerHTML = tecnicoResponsavel ? 
+                `<strong>👤 Técnico Responsável:</strong> ${tecnicoResponsavel}` : '';
+
+            document.getElementById('infoTipoCultura1').innerHTML = tipoCultura ? 
+                `<strong>🌾 Tipo de Cultura:</strong> ${tipoCultura}` : '';
+            
+            document.getElementById('infoCultivar1').innerHTML = cultivar ? 
+                `<strong>🌱 Cultivar:</strong> ${cultivar}` : '';
+
+            document.getElementById('infoVelocidade1').innerHTML = velocidade ? 
+                `<strong>🚜 Velocidade:</strong> ${velocidade} km/h` : '';
+            
+            document.getElementById('infoTipoTerreno1').innerHTML = tipoTerreno ? 
+                `<strong>🌍 Tipo de Terreno:</strong> ${tipoTerreno}` : '';
+            
+            document.getElementById('infoEstabilidade1').innerHTML = estabilidade ? 
+                `<strong>⚖️ Estabilidade:</strong> ${estabilidade}` : '';
+            
+            document.getElementById('infoPressaoCorrinhos1').innerHTML = pressaoCorrinhos ? 
+                `<strong>🔧 Pressão dos Carrinhos:</strong> ${pressaoCorrinhos}` : '';
+            
+            document.getElementById('infoProfundidade1').innerHTML = profundidade ? 
+                `<strong>📏 Profundidade:</strong> ${profundidade} cm` : '';
+            
+            document.getElementById('infoPulverizadorSulco1').innerHTML = pulverizadorSulco ? 
+                `<strong>💧 Pulverizador de Sulco:</strong> ${pulverizadorSulco}` : '';
+            
+            document.getElementById('infoInterferenciaSolo1').innerHTML = interferenciaSolo ? 
+                `<strong>🌪️ Interferência de Solo:</strong> ${interferenciaSolo}` : '';
+            
+            document.getElementById('infoSementesPorHectare1').innerHTML = sementesPorHectare ? 
+                `<strong>🌾 Sementes por Hectare:</strong> ${parseInt(sementesPorHectare).toLocaleString('pt-BR')} sementes/ha` : '';
+            
+            document.getElementById('infoEspacamentoLinhas1').innerHTML = espacamentoLinhas ? 
+                `<strong>📏 Espaçamento entre Linhas:</strong> ${espacamentoLinhas} cm` : '';
+            
+            document.getElementById('infoTotalSementes10m1').innerHTML = totalSementes10m ? 
+                `<strong>📊 Sementes por Hectare (Calculado):</strong> ${parseInt(totalSementes10m).toLocaleString('pt-BR')} sementes/ha` : '';
+            
+            document.getElementById('infoObservacoes1').innerHTML = observacoes ? 
+                `<strong>📝 Observações:</strong> ${observacoes}` : '';
+        }
+
+        function exportarResultados(tab) {
+            const agora = new Date();
+            const dataFormatada = agora.toLocaleDateString('pt-BR');
+            const horaFormatada = agora.toLocaleTimeString('pt-BR');
+
+            // Coletar todos os dados das 3 abas
+            // ABA 1 - Dados do Plantio
+            const numeroColeta = document.getElementById('numeroColeta1').value || 'Não informado';
+            const talhao = document.getElementById('talhao1').value || 'Não informado';
+            const dataLevantamento = document.getElementById('dataLevantamento1').value || 'Não informado';
+            const tecnicoResponsavel = document.getElementById('tecnicoResponsavel1').value || 'Não informado';
+            const tipoCultura = document.getElementById('tipoCultura1').value || 'Não informado';
+            const cultivar = document.getElementById('cultivar1').value || 'Não informado';
+            const velocidade = document.getElementById('velocidade1').value || 'Não informado';
+            const tipoTerreno = document.getElementById('tipoTerreno1').value || 'Não informado';
+            const estabilidade = document.getElementById('estabilidade1').value || 'Não informado';
+            const pressaoCorrinhos = document.getElementById('pressaoCorrinhos1').value || 'Não informado';
+            const profundidade = document.getElementById('profundidade1').value || 'Não informado';
+            const pulverizadorSulco = document.getElementById('pulverizadorSulco1').value || 'Não informado';
+            const interferenciaSolo = document.getElementById('interferenciaSolo1').value || 'Não informado';
+            const espacamentoLinhas = document.getElementById('espacamentoLinhas1').value || 'Não informado';
+            const sementesPorMetro1 = document.getElementById('sementesPorMetro1').value || 'Não informado';
+            const totalSementes10m = document.getElementById('totalSementes10m1').value || 'Não informado';
+            const observacoes = document.getElementById('observacoes1').value || 'Nenhuma observação';
+
+            // ABA 2 - Parâmetros Básicos
+            const localizacaoSementes2 = document.getElementById('localizacaoSementes2').value || 'Não informado';
+            const sementesPorMetro2 = document.getElementById('sementesPorMetro2').value || 'Não informado';
+            const distancias2 = document.getElementById('resultadoDistancias2').textContent || 'Análise não realizada';
+            const duplas2 = document.getElementById('resultadoDuplas2').textContent || 'Análise não realizada';
+            const falhas2 = document.getElementById('resultadoFalhas2').textContent || 'Análise não realizada';
+            const cv2 = document.getElementById('resultadoCV2').textContent || 'Análise não realizada';
+
+            // ABA 3 - Sementes Expostas
+            const sementesExpostas3 = document.getElementById('sementesExpostas3').value || 'Não informado';
+            const totalSementes3 = document.getElementById('totalSementes3').value || 'Não informado';
+            const percentualExpostas3 = document.getElementById('percentualExpostas3').textContent || 'Análise não realizada';
+            const classificacao3 = document.getElementById('sementesPorHectare3').textContent || 'Análise não realizada';
+
+            const relatorio = `
+RELATÓRIO COMPLETO DE ANÁLISE DE PLANTIO
+PROFARM & BRG TREINAMENTOS
+=====================================
+
+Data: ${dataFormatada}
+Hora: ${horaFormatada}
+
+=====================================
+1. IDENTIFICAÇÃO E DADOS GERAIS
+=====================================
+
+- Número da Coleta: ${numeroColeta}
+- Talhão: ${talhao}
+- Data do Levantamento: ${dataLevantamento !== 'Não informado' ? new Date(dataLevantamento).toLocaleDateString('pt-BR') : 'Não informado'}
+- Técnico Responsável: ${tecnicoResponsavel}
+
+=====================================
+2. DADOS DA CULTURA
+=====================================
+
+- Tipo de Cultura: ${tipoCultura}
+- Cultivar: ${cultivar}
+- Espaçamento entre Linhas: ${espacamentoLinhas !== 'Não informado' ? espacamentoLinhas + ' cm' : 'Não informado'}
+- Sementes por Metro Linear: ${sementesPorMetro1 !== 'Não informado' ? sementesPorMetro1 + ' sementes/m' : 'Não informado'}
+- Sementes por Hectare (Calculado): ${totalSementes10m !== 'Não informado' ? parseInt(totalSementes10m).toLocaleString('pt-BR') + ' sementes/ha' : 'Não informado'}
+
+=====================================
+3. PARÂMETROS DO EQUIPAMENTO
+=====================================
+
+- Velocidade de Plantio: ${velocidade !== 'Não informado' ? velocidade + ' km/h' : 'Não informado'}
+- Tipo de Terreno: ${tipoTerreno}
+- Estabilidade do Equipamento: ${estabilidade}
+- Pressão dos Carrinhos: ${pressaoCorrinhos}
+- Profundidade de Plantio: ${profundidade !== 'Não informado' ? profundidade + ' cm' : 'Não informado'}
+- Possui Pulverizador de Sulco: ${pulverizadorSulco}
+- Interferência de Solo no Canote: ${interferenciaSolo}
+
+=====================================
+4. ANÁLISE DE EFICIÊNCIA DE PLANTIO
+=====================================
+
+PARÂMETROS DE ENTRADA:
+- Localização das Sementes (cm): ${localizacaoSementes2}
+- Necessidade de Sementes por Metro: ${sementesPorMetro2 !== 'Não informado' ? sementesPorMetro2 + ' sementes/m' : 'Não informado'}
+
+RESULTADOS DA ANÁLISE:
+- ${distancias2}
+- ${duplas2}
+- ${falhas2}
+- ${cv2}
+
+=====================================
+5. ANÁLISE DE SEMENTES EXPOSTAS
+=====================================
+
+PARÂMETROS DE ENTRADA:
+- Sementes Expostas em 10m: ${sementesExpostas3}
+- Total de Sementes em 10m: ${totalSementes3}
+
+RESULTADOS DA ANÁLISE:
+- ${percentualExpostas3}
+- ${classificacao3.replace(/<[^>]*>/g, '')}
+
+CRITÉRIOS DE AVALIAÇÃO:
+- BOM: Abaixo de 0,5%
+- ACEITÁVEL: Entre 0,5% e 1,0%
+- FORA DO ACEITÁVEL: Acima de 1,0%
+
+=====================================
+6. OBSERVAÇÕES GERAIS
+=====================================
+
+${observacoes}
+
+=====================================
+RESUMO TÉCNICO
+=====================================
+
+Este relatório apresenta uma análise completa da eficiência de plantio,
+incluindo dados de identificação, parâmetros da cultura, configurações
+do equipamento, análise de distribuição de sementes e avaliação de
+sementes expostas. Os dados foram coletados e analisados conforme
+protocolos técnicos estabelecidos.
+
+=====================================
+Relatório gerado pela Calculadora de Eficiência de Plantio
+PROFARM & BRG Treinamentos - ${dataFormatada}
+            `.trim();
+
+            try {
+                // Criar e baixar arquivo
+                const blob = new Blob([relatorio], { type: 'text/plain;charset=utf-8' });
+                const url = window.URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                
+                const nomeArquivo = 'Relatorio_Completo_Analise_Plantio';
+                const dataArquivo = `${agora.getFullYear()}_${(agora.getMonth() + 1).toString().padStart(2, '0')}_${agora.getDate().toString().padStart(2, '0')}_${agora.getHours().toString().padStart(2, '0')}${agora.getMinutes().toString().padStart(2, '0')}`;
+                
+                link.download = `${nomeArquivo}_${dataArquivo}.txt`;
+                link.style.display = 'none';
+                document.body.appendChild(link);
+                link.click();
+                
+                // Aguardar um momento antes de remover
+                setTimeout(() => {
+                    document.body.removeChild(link);
+                    window.URL.revokeObjectURL(url);
+                }, 100);
+                
+                // Mostrar mensagem de sucesso
+                alert('✅ Relatório exportado com sucesso!');
+                
+            } catch (error) {
+                console.error('Erro ao exportar relatório:', error);
+                alert('❌ Erro ao exportar relatório. Tente novamente.');
+            }
+        }
+
+        // Função para calcular sementes por hectare (Tab 1)
+        function calcularTotalSementes10m() {
+            const sementesPorMetro = parseFloat(document.getElementById('sementesPorMetro1').value);
+            const espacamentoLinhas = parseFloat(document.getElementById('espacamentoLinhas1').value);
+            
+            if (!isNaN(sementesPorMetro) && sementesPorMetro > 0 && !isNaN(espacamentoLinhas) && espacamentoLinhas > 0) {
+                // Converter espaçamento de cm para metros
+                const espacamentoMetros = espacamentoLinhas / 100;
+                // Calcular sementes por hectare: (sementes por metro ÷ espaçamento em metros) × 10.000m²
+                const sementesPorHectare = (sementesPorMetro / espacamentoMetros) * 10000;
+                
+                document.getElementById('totalSementes10m1').value = Math.round(sementesPorHectare);
+            } else {
+                document.getElementById('totalSementes10m1').value = '';
+            }
+        }
+
+        function limparFormulario(tab) {
+            document.getElementById(`calculatorForm${tab}`).reset();
+            document.getElementById(`resultados${tab}`).classList.add('hidden');
+            const mensagemErro = document.getElementById(`mensagemErro${tab}`);
+            mensagemErro.classList.add('hidden');
+            mensagemErro.textContent = '';
+            
+            // Limpar campo calculado da tab 1
+            if (tab === 1) {
+                document.getElementById('totalSementes10m1').value = '';
+            }
+            
+            // Limpar simulador da tab 2
+            if (tab === 2) {
+                const svg = document.getElementById('simuladorSVG');
+                if (svg) svg.innerHTML = '';
+            }
         }
     </script>
 
